@@ -1459,6 +1459,55 @@ button {
     letter-spacing: 1.5px;
   }
 
+  /* Profile selector mobile: Perfect centering and sizing to prevent wrapping */
+  .profile-selector-container {
+    padding: 24px 16px;
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+  }
+
+  .profile-selector-title {
+    font-size: 1.7rem !important;
+    margin-bottom: 24px !important;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .profile-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px !important;
+    margin-bottom: 36px !important;
+    width: 100%;
+  }
+
+  .profile-card {
+    width: 100px !important;
+  }
+
+  .profile-avatar {
+    width: 90px !important;
+    height: 90px !important;
+    border-width: 2.5px !important;
+  }
+
+  .profile-name {
+    margin-top: 10px !important;
+    font-size: 0.9rem !important;
+    font-weight: 400;
+  }
+
+  .profile-manage-btn {
+    font-size: 0.8rem !important;
+    padding: 6px 16px !important;
+    letter-spacing: 1.5px !important;
+  }
+
   /* Hero mobile - Custom layout to prevent overlapping faces */
   .hero-banner {
     height: 85vh;
@@ -1592,13 +1641,13 @@ button {
 
   /* Carousel mobile */
   .carousel-section {
-    padding-bottom: 16px;
+    padding-bottom: 24px !important; /* Increased spacing to prevent crowded rows */
   }
 
   .carousel-title {
-    font-size: 1rem;
+    font-size: 1.1rem !important;
     padding: 0 12px;
-    margin-bottom: 6px;
+    margin-bottom: 8px !important;
   }
 
   .carousel-wrapper {
@@ -1643,9 +1692,9 @@ button {
     display: none;
   }
 
-  /* Modal mobile */
+  /* Modal mobile close button and sizing */
   .modal-overlay {
-    padding: 10px;
+    padding: 12px;
     align-items: center;
     justify-content: center;
   }
@@ -1656,7 +1705,7 @@ button {
   }
 
   .modal-image-main {
-    max-height: 48vh; /* Reduced on mobile for compact sizing without scrolling */
+    max-height: 48vh; /* Prevents vertical scroll */
   }
 
   .modal-love-message {
@@ -1673,20 +1722,27 @@ button {
   }
 
   .modal-nav {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     font-size: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .modal-nav.prev { left: 6px; }
   .modal-nav.next { right: 6px; }
 
   .modal-close {
-    top: 10px;
-    right: 10px;
-    width: 32px;
-    height: 32px;
-    font-size: 0.9rem;
+    top: 14px;
+    right: 14px;
+    width: 40px; /* Larger hit target */
+    height: 40px;
+    font-size: 1.1rem;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .modal-counter {
@@ -1695,21 +1751,24 @@ button {
     padding: 4px 12px;
   }
 
-  /* Music player mobile - Spotify-style Premium Single Line */
+  /* Music player mobile - Spotify-style Premium Floating Pill */
   .music-player {
     display: flex;
     justify-content: space-between;
     align-items: center;
     height: 64px;
-    padding: 0 16px calc(6px + env(safe-area-inset-bottom, 12px));
+    padding: 0 16px;
     position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(20, 20, 20, 0.98);
-    backdrop-filter: blur(25px);
+    bottom: calc(14px + env(safe-area-inset-bottom, 12px)); /* Floats above system indicators */
+    left: 12px;
+    right: 12px;
+    background: rgba(24, 24, 24, 0.88) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     z-index: 1500;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
     gap: 12px;
   }
 
@@ -1722,19 +1781,31 @@ button {
   }
 
   .player-album-art {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+  }
+
+  .player-song-details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .player-badge {
+    font-size: 0.5rem;
+    margin-bottom: 1px;
   }
 
   .player-song-name {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .player-artist {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
     white-space: nowrap;
   }
 
@@ -1766,29 +1837,32 @@ button {
     border-radius: 50%;
   }
 
-  /* Progress bar runs as a thin 3px bar at the very top of the player on mobile */
+  /* Progress bar sitting on top of the player card, with a wide touch/tap target */
   .player-progress-section {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: 3px;
+    top: -6px; /* Floating on top */
+    left: 14px;
+    right: 14px;
+    width: calc(100% - 28px);
+    height: 14px; /* Generous touch target size */
     padding: 0;
     margin: 0;
     max-width: 100%;
+    display: flex;
+    align-items: center;
+    z-index: 10;
   }
 
   .player-progress-bar {
     width: 100%;
     height: 3px;
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 1.5px;
   }
 
   .player-progress-fill {
     height: 100%;
-    border-radius: 0;
+    border-radius: 1.5px;
   }
 
   .player-time {

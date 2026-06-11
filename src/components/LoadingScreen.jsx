@@ -75,20 +75,20 @@ export default function LoadingScreen({ onFinished }) {
     if (phase === 'profile') return;
 
     if (phase === 'logo') {
-      // Phase 1: Show logo for 1.4s
-      const t1 = setTimeout(() => setPhase('zoom'), 1400);
+      // Phase 1: Show logo for 1.0s
+      const t1 = setTimeout(() => setPhase('zoom'), 1000);
       return () => clearTimeout(t1);
     }
 
     if (phase === 'zoom') {
-      // Phase 2: Zoom animation for 0.8s
-      const t2 = setTimeout(() => setPhase('done'), 800);
+      // Phase 2: Zoom animation for 0.6s
+      const t2 = setTimeout(() => setPhase('done'), 600);
       return () => clearTimeout(t2);
     }
 
     if (phase === 'done') {
       // Phase 3: Callback
-      const t3 = setTimeout(() => onFinished && onFinished(), 500);
+      const t3 = setTimeout(() => onFinished && onFinished(), 300);
       return () => clearTimeout(t3);
     }
   }, [phase, onFinished]);
